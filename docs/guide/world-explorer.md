@@ -1,0 +1,33 @@
+# World Explorer
+
+![The World Explorer in 3D](/screenshots/world-explorer.png)
+
+A 3D view and flat map of a Java, Bedrock or Console world. Orbit a point with **Fixed Cam**, fly with **Free Cam**, or drop to the flat map with **Top-down**.
+
+The **Edit** tab changes the world and the [**Prune**](/guide/prune) tab removes chunks. Tools are down the left of the view and the chosen tool's settings on the right. Every change can be undone (Ctrl+Z, or right-click Undo for the list of steps) and is written back, with a backup, when you save.
+
+## Tools
+
+| Tool | What it does |
+|---|---|
+| Select and edit | Click a block, mob or box; move, turn, set block states, change or delete |
+| Brush, fill, replace | Spheres, cubes and whole chunks with mixed palettes; paint anywhere, over blocks, or on terrain |
+| Copy and paste | Move boxes with a hologram, turn and mirror them |
+| Place | A block, armor stand, item frame, minecart, boat or mob |
+| Mobs and riders | Add, unmount or delete riders |
+| Armor stands and frames | Set equipment, pose stands, turn frame items, make frames invisible or fixed |
+| Mob menus | Gear, inventory, villager occupation and trades, whole-mob defaults |
+| Containers and beacons | Lock containers; set any beacon power and activate or disable it |
+| Biome | Paint the game's own 4×4×4 biome cells |
+| Potion clouds | Place and edit lingering clouds and mob effects |
+| Schematics | Import `.schem`, `.schematic`, structure `.nbt` or `.mcstructure`; export a selection |
+| Find | Search for blocks and mobs by name and fly to them |
+| View | Day or night, full bright, render distance, slicer, free camera, map overview |
+
+## Flat map
+
+![The flat map of a Java world](/screenshots/chunk-locator.png)
+
+## Edition differences
+
+Editing Java worlds is the most complete. Bedrock and Console worlds support the block, mob move/turn/change, box, biome and prune tools, but placing mobs, items, riders and potion clouds in the app's World Explorer is Java only for now. The [MCP tools](/guide/ai) do these on every edition.

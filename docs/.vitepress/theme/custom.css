@@ -1,0 +1,78 @@
+:root {
+  --vp-c-brand-1: #1f7a3d;
+  --vp-c-brand-2: #248a46;
+  --vp-c-brand-3: #2a9d50;
+  --vp-c-brand-soft: rgba(42, 157, 80, 0.14);
+}
+
+.dark {
+  --vp-c-brand-1: #6cd68a;
+  --vp-c-brand-2: #4cc270;
+  --vp-c-brand-3: #2f8f4c;
+  --vp-c-brand-soft: rgba(76, 194, 112, 0.16);
+}
+
+.downloads {
+  margin-top: 24px;
+}
+
+.downloads .buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.downloads .button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+  transition: filter 0.15s;
+}
+
+.downloads .button:hover {
+  filter: brightness(1.15);
+  color: #fff;
+}
+
+.downloads svg {
+  width: 20px;
+  height: 20px;
+}
+
+.downloads .github {
+  background: #24292f;
+  border: 1px solid #57606a;
+}
+
+.downloads .discord {
+  background: #5865f2;
+  border: 1px solid #5865f2;
+}
+
+.downloads .detail {
+  margin-top: 10px;
+  font-size: 13px;
+  text-align: center;
+  color: var(--vp-c-text-2);
+}
+
+@media (min-width: 960px) {
+  .VPHero .downloads .buttons {
+    justify-content: flex-start;
+  }
+
+  .VPHero .downloads .detail {
+    text-align: left;
+  }
+}
+
+/* Offsets and byte layouts read better when tables keep their columns tight. */
+.vp-doc td code {
+  white-space: nowrap;
+}
