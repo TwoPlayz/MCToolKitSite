@@ -5,9 +5,6 @@ hero:
   name: MCToolKit
   text: Your Minecraft world, on any edition
   tagline: Convert between Java, Bedrock and Legacy Console, prune chunks, edit NBT, and explore and edit a world in 3D. Written in Rust, free and open source.
-  image:
-    src: /screenshots/world-explorer.png
-    alt: The World Explorer showing a world in 3D
 
 features:
   - title: Converter
