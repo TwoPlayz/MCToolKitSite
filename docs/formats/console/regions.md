@@ -15,10 +15,10 @@ First word:
 | Bits | Meaning |
 |---|---|
 | 31 | [RLE](./compression#run-length-encoding) was applied before the codec |
-| 30 | The chunk is in the [Version 12 layout](./chunks-v12) |
+| 30 | Set on some [Version 12](./chunks-v12) chunks |
 | 0–29 | Payload length |
 
-Bit 30 <Badge type="tip" text="Genuine save" />: a genuine Wii U save mixes 1,770 unflagged NBT chunks with 599 flagged Version 12 ones. Keep the bit when rewriting.
+Bit 30 <Badge type="tip" text="Genuine save" />: it is **not** a reliable marker of the layout. In one PS3 save every Version 12 chunk has it (2,592 of 2,592); in another, only 493 of 2,922 do, and the other 2,429 are the same layout without it. A Tutorial world created by the current Wii U game (run in Cemu) has the same mix: 493 of 3,024 flagged. We found nothing in the chunks (ids, liquid layer, entities, population) that tells flagged from unflagged. The older Wii U and Xbox 360 saves we have hold only NBT chunks, none flagged. Read the layout from the first bytes of the decompressed chunk (see below), and keep the bit as it was when rewriting.
 
 ## Payload per platform
 

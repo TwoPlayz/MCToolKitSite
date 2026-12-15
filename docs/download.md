@@ -23,4 +23,4 @@ There are no ready-made builds. The same sources should build, but they have not
 
 - Keep your own backup of the world.
 - Close the world in Minecraft (or your emulator) first.
-- Conversion has not been verified inside the game yet.
+- Conversion is not perfect: the report at the end lists what could not be carried over.

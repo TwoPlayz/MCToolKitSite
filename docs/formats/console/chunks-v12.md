@@ -2,7 +2,7 @@
 
 <Badge type="info" text="Converter output" />
 
-The layout newer console game versions store, marked by [bit 30 of the region record](./regions#chunk-record). The four captured chunks all decode and re-encode to the same bytes.
+The layout newer console game versions store, recognised by its first two bytes (`00 0C`). [Bit 30 of the region record](./regions#chunk-record) is set on some of these chunks, but not on all. The four captured chunks all decode and re-encode to the same bytes.
 
 ## Stream
 

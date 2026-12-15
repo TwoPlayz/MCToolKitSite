@@ -27,6 +27,6 @@ features:
     link: /formats/
 ---
 
-::: warning Early and untested
-World conversion has been checked against sample worlds on disk, but converted worlds have **not** been opened in Minecraft yet. Keep a backup of your world and expect missing or broken parts. Found a problem? Tell us on [Discord](https://discord.gg/wC6zC93fTS).
+::: warning Early release
+Converted Java and Bedrock worlds were opened in Minecraft on a PC, and converted console saves were loaded in the RPCS3, Cemu and Xenia emulators. Linux and macOS builds have not been tried. Keep a backup of your world and expect some missing or broken parts. Found a problem? Tell us on [Discord](https://discord.gg/wC6zC93fTS).
 :::

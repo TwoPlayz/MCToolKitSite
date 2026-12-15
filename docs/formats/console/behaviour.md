@@ -24,9 +24,13 @@ Some values differ from Java. They were fitted to the light in a world the game 
 | `XZSize` | `HellScale` | Status |
 |---|---|---|
 | 54 | 3 | <Badge type="tip" text="Genuine save" /> Wii U |
-| 64 | 3 | <Badge type="warning" text="Not verified" /> From the games' published sizes |
-| 192 | 6 | <Badge type="warning" text="Not verified" /> From the games' published sizes |
-| 320 | 8 | The largest world |
+| 64 | 3 | Small, for the PS4, Xbox One and Switch games. From the [Minecraft Wiki](https://minecraft.wiki/w/World_size) |
+| 192 | 6 | Medium, same games |
+| 320 | 8 | Large, the biggest world (not on Switch) |
+
+Only the Xbox One, PS4 and Switch games offer more than the classic size. The Xbox 360, PS3, Vita and Wii U games make classic worlds only, which matches every save we have, so MCToolKit writes the classic 54 / 3 world and leaves out chunks beyond it. Fitting a larger class is optional (`--fit-size`) and is meant for those newer games.
+
+The Wii U game derives the Nether's width as `XZSize / HellScale`. <Badge type="tip" text="Genuine save" />
 
 The End is **18 chunks across** (−9 to 8): its four regions held 81 chunks each in genuine Wii U and Xbox 360 saves. <Badge type="tip" text="Genuine save" />
 

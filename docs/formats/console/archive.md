@@ -22,9 +22,9 @@ What you get after removing the [platform wrapper](./). Three parts: a 12-byte h
 
 The index ends exactly at the end of the file.
 
-## Gaps and overlaps <Badge type="tip" text="Genuine save" />
+## Gaps and overlaps
 
-Do not assume files are packed back to back. Console saves contain **overlapping entries and gaps**: the game reuses space and declares region sizes with slack. If you rewrite an archive you have not changed, keep the data area verbatim.
+Do not assume files are packed back to back. An earlier save we measured held **overlapping entries and gaps**, but the five saves we checked most recently (Wii U, Xbox 360, two PS3 and a copy) have neither: every entry follows the last. Parse by each entry's offset and size, and if you rewrite an archive you have not changed, keep the data area verbatim.
 
 ## Names
 

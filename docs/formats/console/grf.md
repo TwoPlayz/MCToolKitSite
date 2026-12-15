@@ -4,7 +4,7 @@
 [Project Lodestone's documentation](https://github.com/Team-Lodestone/Documentation) (CC BY 4.0) of the `.grf` format helped bring GRF support to MCToolKit. This page describes our implementation.
 :::
 
-Only the **PS3** wrapping has been checked against real files. All integers are big-endian.
+The PS3, Xbox 360 and Wii U wrappings were each checked against a real save's `requiredGameRules.grf`. All integers are big-endian.
 
 ## Header
 
@@ -15,8 +15,8 @@ Only the **PS3** wrapping has been checked against real files. All integers are 
 | 3 | `u32` | CRC |
 | 7 | 4 bytes | Reserved |
 
-::: warning The CRC is unsolved
-We do not know what the game computes it over: it is not a CRC-32 of any part of the file. MCToolKit keeps a file's own value.
+::: tip The CRC field is zero
+In all 24 genuine files we checked, the field is `00 00 00 00` (the `requiredGameRules.grf` of a Wii U, an Xbox 360 and a PS3 save, and 21 shipped `GameRules.grf` files), and so are the four reserved bytes of the shipped ones. <Badge type="tip" text="Genuine save" /> MCToolKit writes zero, and keeps a value a file already carried.
 :::
 
 ## Packed body
@@ -30,8 +30,8 @@ We do not know what the game computes it over: it is not a CRC-32 of any part of
 | Platform | Codec |
 |---|---|
 | PS3 | `u32` size of the RLE data, then raw deflate |
-| Xbox 360 | XMem LZX <Badge type="warning" text="Not verified" /> |
-| Wii U | zlib <Badge type="warning" text="Not verified" /> |
+| Xbox 360 | XMem LZX (the payload starts with the `FF` short-frame header) <Badge type="tip" text="Genuine save" /> |
+| Wii U | zlib (the payload starts with `78 9C`) <Badge type="tip" text="Genuine save" /> |
 
 ## Body
 
@@ -63,7 +63,7 @@ A saved world wraps it once more.
 
 The unpacked body is a `u32` language file size, the pack's [`languages.loc`](#languages-loc), an 11-byte inner header, and then the body above.
 
-MCToolKit writes 4 in the last reserved byte for PS3, 2 for Xbox 360 and 3 for Wii U. <Badge type="warning" text="Not verified" /> for the last two.
+The last reserved byte is 4 in the PS3 save (version 11), 2 in the Xbox 360 save and 3 in the Wii U save. <Badge type="tip" text="Genuine save" /> Each file's packed and plain sizes matched what the header said (432 and 383 packed, 1,024 plain).
 
 ## `languages.loc` {#languages-loc}
 

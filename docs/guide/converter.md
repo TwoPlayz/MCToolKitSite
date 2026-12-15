@@ -14,7 +14,7 @@ Conversion has been checked against sample worlds on disk only. Converted worlds
 |---|---|---|
 | Java | 1.8 – 26.3, and older numeric-id worlds (before 1.13) | 1.8 – 26.3, every release |
 | Bedrock | 1.2.13 and later | 1.17.41 – 1.26.60 |
-| Legacy Console | Xbox 360, PS3 (Wii U untested) | Xbox 360, PS3 (Wii U untested) |
+| Legacy Console | Xbox 360, PS3, Wii U | Xbox 360, PS3, Wii U |
 
 ## The replace step
 
@@ -49,7 +49,15 @@ A Bedrock world does not know your Java account. Give your account's UUID (in th
 - **PS3**: a save folder signed for your account (region, Account ID, PSID, User ID), unencrypted for emulators such as RPCS3, or `GAMEDATA` alone. See [PS3 save folder](/formats/console/ps3).
 - **Xbox 360**: a `savegame.dat` or a `.bin` package for your profile and console. A `.bin` that could not be signed is rejected by a retail console.
 
-None of this has been tried on a real console. Wii U saves are untested because there is no sample.
+Reading was checked against real saves: one Wii U save (3,312 chunks), one Xbox 360 save and two PS3 saves all open, and the Wii U and Xbox 360 saves convert to Java. A converted PS3 save was loaded in the RPCS3 emulator. A Java world written as a Wii U save (`.wii` and `.ext`) was read back with a separate checker: the header, zlib archive, 2,592 chunks and `.ext` are all well formed, and it converts back to Java. A Tutorial world made by the current Wii U game in the Cemu emulator uses the same layout (Version 12 chunks in a zlib archive), and a Java world we wrote as a Wii U save loads in the game in Cemu and looks right at first glance (not yet inspected closely). A Java world written as an Xbox 360 `savegame.dat` has the same checks (the frame rule, 2,592 flagged Version 12 chunks, the XMem terminator) and loads in the game in the Xenia emulator, where it looks right at first glance (not yet inspected closely). Console saves were tried in emulators, which should behave like a console apart from emulator-specific details. See [what is still unverified](/formats/open-questions).
+
+### Trying a save in an emulator
+
+Emulators need a little more than the save file itself, because the game keeps its own list of saves.
+
+- **PS3 (RPCS3)**: write the save unencrypted (`--unencrypted`) and put the folder in the emulator's save data folder.
+- **Wii U (Cemu)**: copy the `.wii` and `.ext` into the game's save folder (`mlc01\usr\save\00050000\101d9d00\user\80000001`), named like the game's own files (a timestamp such as `261215160000`).
+- **Xbox 360 (Xenia)**: Xenia lists a save only if it has a header file with the save's own folder name. Copy a genuine save's header (`Headers\00000001\<name>.header`), change the folder name stored at offset `0x971A` and the display name at `0x411` (UTF-16, big-endian), and put `savegame.dat` in a folder of that name under `00000001`. Close Xenia while you do this: the game rewrites the save list when it exits. The world's picture shows as a black square in the emulator, as it does for a world the emulator made itself.
 
 ## Bedrock output
 

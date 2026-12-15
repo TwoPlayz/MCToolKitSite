@@ -56,7 +56,7 @@ export default defineConfig({
         { text: 'About', items: [{ text: 'Credits and licence', link: '/guide/credits' }] },
       ],
       '/formats/': [
-        { text: 'Overview', items: [{ text: 'About these notes', link: '/formats/' }] },
+        { text: 'Overview', items: [{ text: 'About these notes', link: '/formats/' }, { text: 'Still unverified', link: '/formats/open-questions' }] },
         {
           text: 'Legacy Console: containers',
           collapsed: false,
