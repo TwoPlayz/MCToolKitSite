@@ -8,7 +8,7 @@
   - macOS: `xcode-select --install`
 - **Git**
 
-Developed and tested on Windows. Linux and macOS have not been tried.
+Developed and tested on Windows. The Linux and macOS builds come from the same sources and have had little use.
 
 ## Build
 

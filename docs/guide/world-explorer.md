@@ -15,6 +15,7 @@ The **Edit** tab changes the world and the [**Prune**](/guide/prune) tab removes
 | Copy and paste | Move boxes with a hologram, turn and mirror them |
 | Place | A block, armor stand, item frame, minecart, boat or mob |
 | Mobs and riders | Add, unmount or delete riders |
+| Players and signs | Every saved player stands where they were left, with their name and inventory on hover; right-click to edit their file, or drag the turn handle to face them another way. Signs show their text on both faces |
 | Armor stands and frames | Set equipment, pose stands, turn frame items, make frames invisible or fixed |
 | Mob menus | Gear, inventory, villager occupation and trades, whole-mob defaults |
 | Containers and beacons | Lock containers; set any beacon power and activate or disable it |
@@ -22,6 +23,7 @@ The **Edit** tab changes the world and the [**Prune**](/guide/prune) tab removes
 | Potion clouds | Place and edit lingering clouds and mob effects |
 | Schematics | Import `.schem`, `.schematic`, structure `.nbt` or `.mcstructure`; export a selection |
 | Find | Search for blocks and mobs by name and fly to them |
+| Locate | In the NBT Editor, right-click a player, mob, item or block entity (or a player in the Files list) and choose **Locate in Explorer** to fly there |
 | View | Day or night, full bright, render distance, slicer, free camera, map overview |
 
 ## Flat map

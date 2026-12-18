@@ -4,10 +4,6 @@
 
 The converter never modifies its input: it writes a new world.
 
-::: warning
-Conversion has been checked against sample worlds on disk only. Converted worlds have not been opened in Minecraft yet.
-:::
-
 ## Supported versions
 
 | Edition | Read | Write |

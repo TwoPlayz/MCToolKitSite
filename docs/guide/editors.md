@@ -9,6 +9,8 @@
 - Find by name or value (Ctrl+F, then Enter)
 - Copy and paste tags as SNBT text
 - Search every record of a Bedrock database by text or hex
+- **Edit Sign** and **Edit Book** screens: right-click a sign, or a book and quill or signed book. Each line or page is edited within the game's own limits (90 pixels a sign line, 1024 characters a page), with buttons for the 16 colors, bold, italic, underline, strikethrough and the scrambled text that animates in the game, so no codes need typing. Signs also have a text color and glowing text (the glow ink effect: full brightness, readable in the dark).
+- **Locate in Explorer** on players, mobs, items and block entities opens the World Explorer where they are
 
 ```powershell
 mctk nbt dump level.dat
