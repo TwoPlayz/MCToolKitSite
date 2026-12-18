@@ -76,3 +76,47 @@
 .vp-doc td code {
   white-space: nowrap;
 }
+
+.downloads .more {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--vp-c-brand-1);
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.downloads .all {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 10px 14px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.downloads .all li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0;
+  padding: 6px 0;
+}
+
+.downloads .all li + li {
+  border-top: 1px solid var(--vp-c-divider);
+}
+
+.downloads .all a {
+  font-weight: 600;
+}
+
+.downloads .all .picked a::before {
+  content: "\2713\00a0";
+}
+
+.downloads .all .size,
+.downloads .all .note {
+  color: var(--vp-c-text-2);
+}

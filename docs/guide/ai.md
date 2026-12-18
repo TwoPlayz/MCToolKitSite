@@ -40,7 +40,7 @@ Turn on **Settings → AI Assistant → Let AI work in this window** and the AI 
 | Look | `world_info`, `get_block`, `get_region`, `get_surface`, `map_image`, `view_3d`, `show_3d`, `find`, `get_entities`, `get_block_entities` |
 | Build | `build`, `replace_blocks`, `set_block_properties`, `set_biome`, `delete_chunks` |
 | Move around | `copy`, `cut`, `paste`, `move_box`, `turn_box`, `create_chunks`, `import_schematic`, `export_schematic` |
-| Entities and containers | `spawn_entity`, `update_entity`, `delete_entities`, `set_block_entity` |
+| Entities and containers | `spawn_entity`, `update_entity`, `delete_entities`, `set_block_entity`, `set_sign_text` (lines with `&c` color and `&l` style codes, the dye and glow) |
 | Mobs and special blocks | `get_mob`, `edit_mob`, `ride`, `potion_cloud`, `edit_block` |
 | NBT | `nbt_documents`, `nbt_get`, `nbt_set`, `nbt_remove`, `nbt_revert` |
 | Hex editor | `hex_read`, `hex_write` |

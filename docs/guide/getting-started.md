@@ -2,7 +2,7 @@
 
 MCToolKit is a Minecraft world toolkit written in Rust. It works on **saved worlds**, not inside a running game or on a server.
 
-1. [Download](/download) the latest release and run `MCToolKit.exe`.
+1. [Download](/download) the latest release (the page picks the build for your system) and run `MCToolKit`.
 2. Back up the world you want to work on, and close it in the game.
 3. Pick a tool.
 
@@ -15,6 +15,8 @@ MCToolKit is a Minecraft world toolkit written in Rust. It works on **saved worl
 | [AI (MCP)](/guide/ai) | Let an AI app use all of the above |
 
 Press `?` in the app to list its shortcuts. They can be changed in **Settings → Keyboard Shortcuts**.
+
+While you work, the app can show on your Discord profile what you are doing (the kind of work and the edition, never a world's name). It is on by default, and **Settings → Discord Rich Presence** turns it off.
 
 ## Where things are stored
 
