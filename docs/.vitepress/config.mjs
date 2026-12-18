@@ -93,7 +93,7 @@ export default defineConfig({
     },
     editLink: undefined,
     footer: {
-      message: 'MCToolKit is free software under LGPL-3.0-or-later. Not affiliated with Mojang or Microsoft.',
+      message: `MCToolKit is free software under LGPL-3.0-or-later. Not affiliated with Mojang, Microsoft or Discord. <a href="${base}terms">Terms</a> · <a href="${base}privacy">Privacy</a>`,
       copyright: 'Minecraft is a trademark of Mojang Synergies AB.',
     },
   },
