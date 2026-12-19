@@ -42,6 +42,7 @@ Turn on **Settings → AI Assistant → Let AI work in this window** and the AI 
 | Move around | `copy`, `cut`, `paste`, `move_box`, `turn_box`, `create_chunks`, `import_schematic`, `export_schematic` |
 | Entities and containers | `spawn_entity`, `update_entity`, `delete_entities`, `set_block_entity`, `set_sign_text` (lines with `&c` color and `&l` style codes, the dye and glow) |
 | Mobs and special blocks | `get_mob`, `edit_mob`, `ride`, `potion_cloud`, `edit_block` |
+| World settings | `get_world_settings`, `set_world_settings` (game mode, difficulty, hardcore, cheats, weather, spawn and game rules of Java and Bedrock worlds, by any edition's name for a rule) |
 | NBT | `nbt_documents`, `nbt_get`, `nbt_set`, `nbt_remove`, `nbt_revert` |
 | Hex editor | `hex_read`, `hex_write` |
 | Names | `list_blocks`, `block_info`, `list_items`, `list_entities`, `list_biomes` |

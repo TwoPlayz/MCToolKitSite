@@ -8,7 +8,6 @@ Third-party code and data keep their own licences, listed in [`THIRD_PARTY_LICEN
 
 ## Data sources
 
-- [Project Lodestone's documentation](https://github.com/Team-Lodestone/Documentation) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)): documentation of the console `.grf` game rules format, which helped bring GRF support to the tool.
 - Block, biome, item and entity tables are generated from the games themselves: see [How the mappings are made](/formats/mappings).
 
 ## Trademark

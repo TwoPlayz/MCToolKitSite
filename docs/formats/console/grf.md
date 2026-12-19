@@ -1,9 +1,5 @@
 # Console game files (.mcs, .pck, .grf, .loc, .fui)
 
-::: info Credit
-[Project Lodestone's documentation](https://github.com/Team-Lodestone/Documentation) (CC BY 4.0) of the `.grf` format helped bring GRF support to MCToolKit. This page describes our implementation.
-:::
-
 Besides the save itself, the console games ship and save a few files of their own. This page describes the ones MCToolKit reads or writes. All integers are big-endian.
 
 | File | What it is | Section |
@@ -26,7 +22,7 @@ A world file: the [save archive](./archive) of a world, wrapped as follows. Thre
 | 4 | `u32` | Archive length |
 | 8 | bytes | zlib stream (`78 9C`) |
 
-This is the same wrapper a [Wii U save](./#wii-u) has, but the file is not tied to that console: the layout is told from the bytes, not from the name, so MCToolKit opens any such file the same way. The archive inside holds the usual `level.dat` and region files. The game packs keep the worlds new games start from as `.mcs` files.
+This is the same wrapper a [Wii U save](./#wii-u) has, but the file is not tied to that console: the layout is told from the bytes, not from the name, so MCToolKit reads any such file the same way (the app does not open `.mcs` worlds for editing yet). The archive inside holds the usual `level.dat` and region files. The game packs keep the worlds new games start from as `.mcs` files.
 
 ## `.grf` {#grf}
 

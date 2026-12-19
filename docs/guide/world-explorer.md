@@ -32,4 +32,4 @@ The **Edit** tab changes the world and the [**Prune**](/guide/prune) tab removes
 
 ## Edition differences
 
-Editing Java worlds is the most complete. Bedrock and Console worlds support the block, mob move/turn/change, box, biome and prune tools, but placing mobs, items, riders and potion clouds in the app's World Explorer is Java only for now. The [MCP tools](/guide/ai) do these on every edition.
+Every edition can place mobs, armor stands, item frames, minecarts, boats, riders and potion clouds, and edit mob gear, villager jobs and trades, armor stand poses, beacons and locks. What an edition does not keep is not offered: Bedrock and the newer console games pose armor stands only in their 13 numbered poses, Bedrock potion clouds cannot hide their particles, and the older console games allow one rider per mount.
