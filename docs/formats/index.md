@@ -9,7 +9,6 @@ Not everything was checked the same way. Pages and sections carry these labels:
 | Label | Meaning |
 |---|---|
 | <Badge type="tip" text="Genuine save" /> | Measured on, or checked against, a file a real game or console wrote |
-| <Badge type="info" text="Converter output" /> | Checked against files written by another, existing converter |
 | <Badge type="warning" text="Not verified" /> | Implemented from inference or published sizes; not checked against a real file |
 
 A section with no label describes what MCToolKit's code reads and writes, and has no recorded check against a genuine file.

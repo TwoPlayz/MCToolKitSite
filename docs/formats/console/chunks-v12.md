@@ -1,8 +1,8 @@
 # Version 12 chunks
 
-<Badge type="info" text="Converter output" />
+<Badge type="tip" text="Genuine save" />
 
-The layout newer console game versions store, recognised by its first two bytes (`00 0C`). [Bit 30 of the region record](./regions#chunk-record) is set on some of these chunks, but not on all. The four captured chunks all decode and re-encode to the same bytes.
+The layout newer console game versions store, recognised by its first two bytes (`00 0C`). [Bit 30 of the region record](./regions#chunk-record) is set on some of these chunks, but not on all. All 3,024 chunks of each of three genuine saves (a Wii U save from Cemu, a Wii U DLC save and a PS3 save) read with this layout. MCToolKit's writer does not reproduce the game's bytes, though: re-encoding the chunks of the Cemu save gave the same bytes for 2 of 3,024, and mostly a shorter stream, because the writer picks its own section encodings.
 
 ## Stream
 
