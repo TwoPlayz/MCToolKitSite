@@ -26,7 +26,7 @@ mctk nbt set level.dat Data/LevelName '"New name"'
 
 ![The GRF Editor showing a PlayStation 3 world's game rules](/screenshots/grf-editor.png)
 
-Read, edit and create console game rules files: their rules, boxes, schematics and files, and add one to a console world. The layout is described in [Game rules (.grf, .loc)](/formats/console/grf).
+Read, edit and create console game rules files: their rules, boxes, schematics and files, and add one to a console world. The layout is described in [Console game files](/formats/console/grf).
 
 ```powershell
 mctk nbt set my-ps3-save Rules/0/Name '"MapOptions"' --entry requiredGameRules.grf
