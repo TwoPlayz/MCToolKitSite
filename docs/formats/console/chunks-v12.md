@@ -2,7 +2,7 @@
 
 <Badge type="tip" text="Genuine save" />
 
-The layout newer console game versions store, recognised by its first two bytes (`00 0C`). [Bit 30 of the region record](./regions#chunk-record) is set on some of these chunks, but not on all. All 3,024 chunks of each of three genuine saves (a Wii U save from Cemu, a Wii U DLC save and a PS3 save) read with this layout. MCToolKit's writer does not reproduce the game's bytes, though: re-encoding the chunks of the Cemu save gave the same bytes for 2 of 3,024, and mostly a shorter stream, because the writer picks its own section encodings.
+The layout newer console game versions store, recognised by its first two bytes (`00 0C`). [Bit 30 of the region record](./regions#chunk-record) is set on some of these chunks, but not on all. All 3,024 chunks of each of three genuine saves (a Wii U save from Cemu, a Wii U DLC save and a PS3 save) read with this layout. MCToolKit's writer does not reproduce the game's bytes, though, and cannot from the blocks alone: re-encoding the chunks of the Cemu save gave the same bytes for 2 of 3,024, mostly a shorter stream. The game does not always pick the narrowest palette for a cell. In the first 300 chunks of that save, 17% of the 68,046 palette cells use a wider code than their blocks need (a `0x70`/`0x570` Nether cell with two values stored with 3-bit indices, for one), and 11% hold palette entries that no block refers to, as if a cell kept the palette it grew while the game edited it. That history is not in the saved blocks, so a writer can only choose its own (narrowest) encoding, which every reader of the layout accepts.
 
 ## Stream
 
