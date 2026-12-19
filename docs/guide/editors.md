@@ -21,7 +21,7 @@ mctk nbt dump level.dat
 mctk nbt set level.dat Data/LevelName '"New name"'
 ```
 
-`set`, `remove` and `rename` change the file where it is and keep what was there first as `..._MCTBackup`.
+`set`, `remove` and `rename` change the file where it is and keep what was there before as `..._MCTBackup` (then `_MCTBackup_2`... at each change).
 
 ## GRF Editor
 
