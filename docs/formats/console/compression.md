@@ -39,7 +39,7 @@ The LZX decoder state carries over from frame to frame.
 
 ### The terminator <Badge type="tip" text="Genuine save" />
 
-Streams written by the real compressor end with **5 zero bytes**, and a chunk record's length includes them. All 3,564 chunk streams of a genuine Xbox 360 save ended this way (as did 2,588 from another converter).
+Streams written by the real compressor end with **5 zero bytes**, and a chunk record's length includes them. All 3,564 chunk streams of a genuine Xbox 360 save ended this way.
 
 ## The Xbox 360 `savegame.dat` header {#the-xbox-360-savegame-dat-header}
 
@@ -52,9 +52,11 @@ Streams written by the real compressor end with **5 zero bytes**, and a chunk re
 | 8 | `u32` | Decompressed length |
 | 12 | bytes | XMem frames, then the 5-byte terminator |
 
-So the word is `frames + 13`, and the meaningful data ends at `4 + word`. A genuine save had 284 bytes of padding after that point, so treat the word as a lower bound on the file length and ignore the rest.
+So the word is `frames + 13`, and the meaningful data ends at `4 + word`. A genuine save is padded after that point, up to a whole number of 512-byte sectors, so treat the word as a lower bound on the file length and ignore the rest. The padding bytes seen were not zeros; MCToolKit pads with zeros.
 
-| File measured | Frame bytes | First word | Padding |
-|---|---|---|---|
-| Genuine console save | 9,429,715 | 9,429,728 | 284 |
-| Converter output | 9,258,551 | 9,258,564 | 0 |
+| File measured | Frame bytes | First word | File size | Padding |
+|---|---|---|---|---|
+| Genuine console save | 9,429,715 | 9,429,728 | 9,430,016 | 284 |
+| Genuine console save (small world) | 1,301,911 | 1,301,924 | 1,302,016 | 88 |
+
+Both genuine sizes are multiples of 512 (the second is not a multiple of 1024), which is why MCToolKit pads its `savegame.dat` up to the next multiple of 512. The padding is there so the file has the same shape as a real one.
