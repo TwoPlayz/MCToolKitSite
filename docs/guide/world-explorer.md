@@ -23,7 +23,7 @@ The **Edit** tab changes the world and the [**Prune**](/guide/prune) tab removes
 | Potion clouds | Place and edit lingering clouds and mob effects |
 | Schematics | Import `.schem`, `.schematic`, structure `.nbt` or `.mcstructure`; export a selection |
 | Find | Search for blocks and mobs by name and fly to them |
-| Locate | In the NBT Editor, right-click a player, mob, item or block entity (or a player in the Files list) and choose **Locate in Explorer** to fly there |
+| Locate | In the NBT Editor, right-click a player, mob, item or block entity (or a player in the Files list) and choose **Locate in Explorer**: the free camera starts a few blocks away, looking at it |
 | View | Day or night, full bright, render distance, slicer, free camera, map overview |
 
 ## Flat map
