@@ -51,7 +51,7 @@ Turn on **Settings → AI Assistant → Let AI work in this window** and the AI 
 
 ## Safety
 
-- Changes are held until `save_world`; the whole world is copied to `%APPDATA%\MCToolKit\mcp-backups` before the first save, and every save keeps the files it replaces beside them (`_MCTBackup`, `_MCTBackup_2`...). These backups are not removed automatically.
+- Changes are held until `save_world`; the whole world is copied to `%APPDATA%\MCToolKit\mcp-backups` before the first save, and every save keeps the files it replaces beside them (`_MCTBackup_2026-12-19_23-45-12`). These backups are not removed automatically.
 - Nothing is written while a game has the world open, or if the world changed on disk since it was read. Seeing a game's lock works on Windows only, and some emulators take none, so close the game first anyway.
 - Converting, pruning, copying and restoring never write over an existing world.
 - The AI never uses the Xbox 360 signing keyvault: it cannot write or edit a `.bin`.
