@@ -42,6 +42,7 @@ Turn on **Settings → AI Assistant → Let AI work in this window** and the AI 
 | Move around | `copy`, `cut`, `paste`, `move_box`, `turn_box`, `create_chunks`, `import_schematic`, `export_schematic` |
 | Entities and containers | `spawn_entity`, `update_entity`, `delete_entities`, `set_block_entity`, `set_sign_text` (lines with `&c` color and `&l` style codes, the dye and glow) |
 | Mobs and special blocks | `get_mob`, `edit_mob`, `ride`, `potion_cloud`, `edit_block` |
+| World settings | `get_world_settings`, `set_world_settings` (game mode, difficulty, hardcore, cheats, weather, spawn and game rules of Java and Bedrock worlds, by any edition's name for a rule) |
 | NBT | `nbt_documents`, `nbt_get`, `nbt_set`, `nbt_remove`, `nbt_revert` |
 | Hex editor | `hex_read`, `hex_write` |
 | Names | `list_blocks`, `block_info`, `list_items`, `list_entities`, `list_biomes` |
@@ -50,7 +51,7 @@ Turn on **Settings → AI Assistant → Let AI work in this window** and the AI 
 
 ## Safety
 
-- Changes are held until `save_world`; the whole world is copied to `%APPDATA%\MCToolKit\mcp-backups` before the first save. These backups are not removed automatically.
+- Changes are held until `save_world`; the whole world is copied to `%APPDATA%\MCToolKit\mcp-backups` before the first save, and every save keeps the files it replaces beside them (`_MCTBackup_2026-12-19_23-45-12`). These backups are not removed automatically.
 - Nothing is written while a game has the world open, or if the world changed on disk since it was read. Seeing a game's lock works on Windows only, and some emulators take none, so close the game first anyway.
 - Converting, pruning, copying and restoring never write over an existing world.
 - The AI never uses the Xbox 360 signing keyvault: it cannot write or edit a `.bin`.

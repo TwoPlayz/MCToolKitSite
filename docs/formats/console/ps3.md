@@ -40,7 +40,7 @@ Plaintext is five big-endian `u32` words followed by zeros:
 
 | Word | Content |
 |---|---|
-| 0 | Version (a genuine 2013 save has 2; MCToolKit writes 3) |
+| 0 | Version (2 in a genuine 2013 save, 3 in one a PS3 wrote in 2026; MCToolKit writes 3) |
 | 1 | `GAMEDATA` size |
 | 2 | `THUMB` size |
 | 3 | CRC-32 of `GAMEDATA` |
@@ -54,7 +54,7 @@ cipher[n] = E(K, plain[n] XOR E(K, u64_be(n) || 8 zero bytes))
 
 ## PARAM.PFD layout
 
-32,768 bytes (`0x8000`). <Badge type="info" text="Converter output" />
+32,768 bytes (`0x8000`). <Badge type="tip" text="Genuine save" />
 
 | Offset | Size | Content |
 |---|---|---|
@@ -70,7 +70,7 @@ cipher[n] = E(K, plain[n] XOR E(K, u64_be(n) || 8 zero bytes))
 
 Each entry: `u64` index, name (65), padding (7), encrypted key (64), four HMAC-SHA1 hashes (80), padding (40), `u64` file size.
 
-The hashes are HMAC-SHA1: a real key is derived from the stored hash key, then used for the per-bucket hashes, the top hash (over the table) and the bottom hash (over the bucket hashes). A genuine save ends the header block with a different 4-byte tail than converters write, so do not require a fixed value there.
+The hashes are HMAC-SHA1: a real key is derived from the stored hash key, then used for the per-bucket hashes, the top hash (over the table) and the bottom hash (over the bucket hashes). The 4-byte tail of the header block is not a fixed value (MCToolKit writes `79 9d 3f e1`; a save the PS3 wrote had `ef 34 4e ba`), so do not require one there.
 
 ::: info Keys
 The fixed keys of the PFD scheme are not reproduced here. They are published in community PS3 save-tool documentation.

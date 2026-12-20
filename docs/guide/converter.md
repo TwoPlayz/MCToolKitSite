@@ -67,7 +67,7 @@ On sample worlds only:
 |---|---|
 | Java 26.3 → Bedrock | All 258 million blocks of the sample match their mapping |
 | Bedrock → Java | All 2.3 million blocks of a 1.26.60 world match |
-| Java ↔ Bedrock round trip | 99.94 % identical (the rest is flowing liquid) |
+| Java ↔ Bedrock round trip | 474.8 million blocks of a 26.3 world: 99.86 % identical. All but 173 of the rest are cave air, which Bedrock does not have (it comes back as air, which the game treats the same), and leaf distances, which Bedrock does not store. Those are worked out again by Java's own rule, so leaves near a log never decay. The 173 include floor buttons, whose turn Bedrock does not keep |
 | Legacy Console → Java → Bedrock | 89 million blocks across a PS3 and an Xbox 360 save match, with all 80 containers and 388 item stacks |
 | Older Bedrock worlds | Unit tests only |
 

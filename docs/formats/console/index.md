@@ -13,7 +13,7 @@ PS4, Vita and Xbox One archives and regions are little-endian; MCToolKit can par
 
 ## PS3 GAMEDATA {#ps3-gamedata}
 
-Older game versions store the [archive](./archive) as it is. Newer ones use: <Badge type="info" text="Converter output" />
+Older game versions store the [archive](./archive) as it is. Newer ones use: <Badge type="warning" text="Not verified" />
 
 | Offset | Type | Content |
 |---|---|---|
@@ -33,12 +33,12 @@ To tell them apart: an uncompressed archive starts with its index offset, which 
 | 4 | `u32` | Archive length |
 | 8 | bytes | zlib stream |
 
-The companion `.ext` file holds the world's name and thumbnail: <Badge type="info" text="Converter output" />
+The companion `.ext` file holds the world's name and thumbnail: <Badge type="tip" text="Genuine save" />
 
 | Offset | Size | Content |
 |---|---|---|
-| 0 | 256 | Name, up to 128 UTF-16BE code units, zero-padded |
-| 256 | rest | PNG thumbnail (64×64 in the file measured) |
+| 0 | 256 | Name as UTF-16BE ending in a zero, then other data the game writes (a second string, `mcs`, and binary fields); MCToolKit writes the name and zeros |
+| 256 | rest | PNG thumbnail |
 
 ## Windows 64 `saveData.ms`
 

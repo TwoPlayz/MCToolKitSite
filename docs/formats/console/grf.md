@@ -1,12 +1,34 @@
-# Game rules (.grf, .loc)
+# Console game files (.mcs, .pck, .grf, .loc, .fui)
 
-::: info Credit
-[Project Lodestone's documentation](https://github.com/Team-Lodestone/Documentation) (CC BY 4.0) of the `.grf` format helped bring GRF support to MCToolKit. This page describes our implementation.
-:::
+Besides the save itself, the console games ship and save a few files of their own. This page describes the ones MCToolKit reads or writes. All integers are big-endian.
 
-The PS3, Xbox 360 and Wii U wrappings were each checked against a real save's `requiredGameRules.grf`. All integers are big-endian.
+| File | What it is | Section |
+|---|---|---|
+| `.mcs` | A world, as the same archive a save holds, in a zlib wrapper. Not specific to one console | [below](#mcs) |
+| `.pck` | A pack: a list of files with properties | [below](#pck) |
+| `.grf` | Game rules | [below](#grf) |
+| `.loc` | Texts in each language | [below](#languages-loc) |
+| `.fui` | The game's interface skin; the button pictures are in it | [below](#fui) |
 
-## Header
+## `.mcs` {#mcs}
+
+<Badge type="tip" text="Genuine save" />
+
+A world file: the [save archive](./archive) of a world, wrapped as follows. Three `.mcs` files were measured (a tutorial world from three versions of the game).
+
+| Offset | Type | Content |
+|---|---|---|
+| 0 | `u32` | 0 |
+| 4 | `u32` | Archive length |
+| 8 | bytes | zlib stream (`78 9C`) |
+
+This is the same wrapper a [Wii U save](./#wii-u) has, but the file is not tied to that console: the layout is told from the bytes, not from the name, so MCToolKit reads any such file the same way (the app does not open `.mcs` worlds for editing yet). The archive inside holds the usual `level.dat` and region files. The game packs keep the worlds new games start from as `.mcs` files.
+
+## `.grf` {#grf}
+
+The PS3, Xbox 360 and Wii U wrappings were each checked against a real save's `requiredGameRules.grf`.
+
+### Header
 
 | Offset | Type | Field |
 |---|---|---|
@@ -19,7 +41,7 @@ The PS3, Xbox 360 and Wii U wrappings were each checked against a real save's `r
 In all 24 genuine files we checked, the field is `00 00 00 00` (the `requiredGameRules.grf` of a Wii U, an Xbox 360 and a PS3 save, and 21 shipped `GameRules.grf` files), and so are the four reserved bytes of the shipped ones. <Badge type="tip" text="Genuine save" /> MCToolKit writes zero, and keeps a value a file already carried.
 :::
 
-## Packed body
+### Packed body
 
 | Level | After the header |
 |---|---|
@@ -33,7 +55,7 @@ In all 24 genuine files we checked, the field is `00 00 00 00` (the `requiredGam
 | Xbox 360 | XMem LZX (the payload starts with the `FF` short-frame header) <Badge type="tip" text="Genuine save" /> |
 | Wii U | zlib (the payload starts with `78 9C`) <Badge type="tip" text="Genuine save" /> |
 
-## Body
+### Body
 
 A "string" is a `u16` length and UTF-8 bytes. The body is zero-padded.
 
@@ -51,7 +73,7 @@ Each rule, recursively:
 | Parameters | `u32` count, then per parameter: `u32` key index, string value |
 | Children | `u32` count, rules |
 
-## A world's `requiredGameRules.grf`
+### A world's `requiredGameRules.grf`
 
 A saved world wraps it once more.
 
@@ -65,7 +87,7 @@ The unpacked body is a `u32` language file size, the pack's [`languages.loc`](#l
 
 The last reserved byte is 4 in the PS3 save (version 11), 2 in the Xbox 360 save and 3 in the Wii U save. <Badge type="tip" text="Genuine save" /> Each file's packed and plain sizes matched what the header said (432 and 383 packed, 1,024 plain).
 
-## `languages.loc` {#languages-loc}
+## `.loc`: `languages.loc` {#languages-loc}
 
 | Part | Content |
 |---|---|
@@ -76,6 +98,10 @@ The last reserved byte is 4 in the PS3 save (version 11), 2 in the Xbox 360 save
 | Language table | Per language: string name (such as `en-EN`), `u32` block size |
 | Blocks | Per language: `u32`, `u8`, string name, `u32` count, texts in key order |
 
-## `.pck`
+## `.pck` {#pck}
 
 A console pack: `u32` version; the property names (count, then `id`, a UTF-16 text and four zero bytes each); the file list (count, then size, type, name and four zero bytes each); then each file's properties and data.
+
+## `.fui` {#fui}
+
+The game's interface skins. Each skin is one .fui file inside the game's media archive (MediaPS3.arc, for the PS3 game): the archive starts with a u32 count, then per file a u16 name length, the name, a u32 offset and a u32 size. The pictures in skinPS3.fui (the controller button images, 30 by 30 pixels) are whole PNG files stored one after another, so they can be cut out by looking for the PNG signature and the IEND chunk. MCToolKit does this on the player's own copy of the game to show button names as pictures, and never ships them. The rest of the .fui layout is not documented here.

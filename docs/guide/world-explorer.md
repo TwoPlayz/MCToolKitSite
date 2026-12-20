@@ -23,7 +23,7 @@ The **Edit** tab changes the world and the [**Prune**](/guide/prune) tab removes
 | Potion clouds | Place and edit lingering clouds and mob effects |
 | Schematics | Import `.schem`, `.schematic`, structure `.nbt` or `.mcstructure`; export a selection |
 | Find | Search for blocks and mobs by name and fly to them |
-| Locate | In the NBT Editor, right-click a player, mob, item or block entity (or a player in the Files list) and choose **Locate in Explorer** to fly there |
+| Locate | In the NBT Editor, right-click a player, mob, item or block entity (or a player in the Files list) and choose **Locate in Explorer**: the free camera starts a few blocks away, looking at it |
 | View | Day or night, full bright, render distance, slicer, free camera, map overview |
 
 ## Flat map
@@ -32,4 +32,4 @@ The **Edit** tab changes the world and the [**Prune**](/guide/prune) tab removes
 
 ## Edition differences
 
-Editing Java worlds is the most complete. Bedrock and Console worlds support the block, mob move/turn/change, box, biome and prune tools, but placing mobs, items, riders and potion clouds in the app's World Explorer is Java only for now. The [MCP tools](/guide/ai) do these on every edition.
+Every edition can place mobs, armor stands, item frames, minecarts, boats, riders and potion clouds, and edit mob gear, villager jobs and trades, armor stand poses, beacons and locks. What an edition does not keep is not offered: Bedrock and the newer console games pose armor stands only in their 13 numbered poses, Bedrock potion clouds cannot hide their particles, and the older console games allow one rider per mount.
