@@ -2,7 +2,7 @@
 
 ## NBT Editor
 
-![The NBT Editor showing a world's level.dat](/screenshots/nbt-editor.png)
+![The NBT Editor showing a world's level.dat](https://raw.githubusercontent.com/TwoPlayz/MCToolKit/main/docs/screenshots/nbt-editor.png)
 
 - Open worlds, players, maps and single NBT files
 - A typed tree with undo, and a hex editor for byte, int and long arrays
@@ -25,7 +25,7 @@ mctk nbt set level.dat Data/LevelName '"New name"'
 
 ## GRF Editor
 
-![The GRF Editor showing a PlayStation 3 world's game rules](/screenshots/grf-editor.png)
+![The GRF Editor showing a PlayStation 3 world's game rules](https://raw.githubusercontent.com/TwoPlayz/MCToolKit/main/docs/screenshots/grf-editor.png)
 
 Read, edit and create console game rules files: their rules, boxes, schematics and files, and add one to a console world. The layout is described in [Console game files](/formats/console/grf).
 

@@ -1,6 +1,6 @@
 # World Explorer
 
-![The World Explorer in 3D](/screenshots/world-explorer.png)
+![The World Explorer in 3D](https://raw.githubusercontent.com/TwoPlayz/MCToolKit/main/docs/screenshots/world-explorer.png)
 
 A 3D view and flat map of a Java, Bedrock or Console world. Orbit a point with **Fixed Cam**, fly with **Free Cam**, or drop to the flat map with **Top-down**.
 
@@ -28,7 +28,7 @@ The **Edit** tab changes the world and the [**Prune**](/guide/prune) tab removes
 
 ## Flat map
 
-![The flat map of a Java world](/screenshots/chunk-locator.png)
+![The flat map of a Java world](https://raw.githubusercontent.com/TwoPlayz/MCToolKit/main/docs/screenshots/chunk-locator.png)
 
 ## Edition differences
 

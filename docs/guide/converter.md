@@ -1,6 +1,6 @@
 # Converter
 
-![The converter's Replace step listing blocks an older version cannot hold](/screenshots/converter.png)
+![The converter's Replace step listing blocks an older version cannot hold](https://raw.githubusercontent.com/TwoPlayz/MCToolKit/main/docs/screenshots/converter.png)
 
 The converter never modifies its input: it writes a new world.
 
@@ -40,7 +40,7 @@ A Bedrock world does not know your Java account. Give your account's UUID (in th
 
 ## Console saves
 
-![The Xbox 360 save window](/screenshots/xbox-save.png)
+![The Xbox 360 save window](https://raw.githubusercontent.com/TwoPlayz/MCToolKit/main/docs/screenshots/xbox-save.png)
 
 - **PS3**: a save folder signed for your account (region, Account ID, PSID, User ID), unencrypted for emulators such as RPCS3, or `GAMEDATA` alone. See [PS3 save folder](/formats/console/ps3).
 - **Xbox 360**: a `savegame.dat` or a `.bin` package for your profile and console. A `.bin` that could not be signed is rejected by a retail console.

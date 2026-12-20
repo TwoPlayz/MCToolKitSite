@@ -1,6 +1,6 @@
 # Prune
 
-![The Prune tab with a box picking chunks on the map](/screenshots/pruner.png)
+![The Prune tab with a box picking chunks on the map](https://raw.githubusercontent.com/TwoPlayz/MCToolKit/main/docs/screenshots/pruner.png)
 
 Prune removes chunks from a world, or keeps only the chunks you select. Draw shapes on the map; layers combine as a union.
 
