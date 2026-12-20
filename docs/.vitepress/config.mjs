@@ -77,7 +77,7 @@ export default defineConfig({
             { text: 'Compressed chunks', link: '/formats/console/chunks-compressed' },
             { text: 'Version 12 chunks', link: '/formats/console/chunks-v12' },
             { text: 'Lighting, world size, attributes', link: '/formats/console/behaviour' },
-            { text: 'Game files (.mcs, .pck, .grf, .loc, .fui)', link: '/formats/console/grf' },
+            { text: 'Game files (.mcs, .arc, .pck, .grf, .loc, .fui)', link: '/formats/console/grf' },
           ],
         },
         {
