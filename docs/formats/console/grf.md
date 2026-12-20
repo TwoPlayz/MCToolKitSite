@@ -1,10 +1,11 @@
-# Console game files (.mcs, .pck, .grf, .loc, .fui)
+# Console game files (.mcs, .arc, .pck, .grf, .loc, .fui)
 
 Besides the save itself, the console games ship and save a few files of their own. This page describes the ones MCToolKit reads or writes. All integers are big-endian.
 
 | File | What it is | Section |
 |---|---|---|
 | `.mcs` | A world, as the same archive a save holds, in a zlib wrapper. Not specific to one console | [below](#mcs) |
+| `.arc` | The game's media archive: interface skins, pictures, structures | [below](#arc) |
 | `.pck` | A pack: a list of files with properties | [below](#pck) |
 | `.grf` | Game rules | [below](#grf) |
 | `.loc` | Texts in each language | [below](#languages-loc) |
@@ -23,6 +24,22 @@ A world file: the [save archive](./archive) of a world, wrapped as follows. Thre
 | 8 | bytes | zlib stream (`78 9C`) |
 
 This is the same wrapper a [Wii U save](./#wii-u) has, but the file is not tied to that console: the layout is told from the bytes, not from the name, so MCToolKit reads any such file the same way (the app does not open `.mcs` worlds for editing yet). The archive inside holds the usual `level.dat` and region files. The game packs keep the worlds new games start from as `.mcs` files.
+
+## `.arc` {#arc}
+
+<Badge type="tip" text="Genuine save" />
+
+The game keeps its interface and media in one archive per platform, such as `Common/Media/MediaPS3.arc` or `MediaWiiU.arc`, and each texture or mash-up pack has its own `Data/media.arc`. It is a plain list of files, with no compression and no checksum.
+
+| Part | Content |
+|---|---|
+| Count | `u32` number of files |
+| Index | Per file: `u16` name length, the name (paths use `\`), `u32` offset from the start of the archive, `u32` size |
+| Data | The files, one after another |
+
+The data starts right after the index, and the last file ends at the end of the archive. This was checked on all 38 `.arc` files of the Wii U game (two copies of `MediaWiiU.arc`, with 256 and 596 files, and 36 pack `media.arc` files with 8 each). The files inside include `.fui` skins, `.swf` menus, PNG pictures, `.col` colour tables and structure templates.
+
+MCToolKit reads the player's own `MediaPS3.arc` to find `skinPS3.fui` (see [below](#fui)). It does not ship or rewrite `.arc` files.
 
 ## `.grf` {#grf}
 
@@ -104,4 +121,4 @@ A console pack: `u32` version; the property names (count, then `id`, a UTF-16 te
 
 ## `.fui` {#fui}
 
-The game's interface skins. Each skin is one .fui file inside the game's media archive (MediaPS3.arc, for the PS3 game): the archive starts with a u32 count, then per file a u16 name length, the name, a u32 offset and a u32 size. The pictures in skinPS3.fui (the controller button images, 30 by 30 pixels) are whole PNG files stored one after another, so they can be cut out by looking for the PNG signature and the IEND chunk. MCToolKit does this on the player's own copy of the game to show button names as pictures, and never ships them. The rest of the .fui layout is not documented here.
+The game's interface skins. Each skin is one .fui file inside the game's [media archive](#arc) (MediaPS3.arc, for the PS3 game). The pictures in skinPS3.fui (the controller button images, 30 by 30 pixels) are whole PNG files stored one after another, so they can be cut out by looking for the PNG signature and the IEND chunk. MCToolKit does this on the player's own copy of the game to show button names as pictures, and never ships them. The rest of the .fui layout is not documented here.

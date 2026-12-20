@@ -5,7 +5,7 @@ A Legacy Console save is **one archive file** holding the world's files (`level.
 | Platform | File | Wrapper | Chunk codec | Byte order |
 |---|---|---|---|---|
 | Xbox 360 | `savegame.dat` (often inside a [`.bin` package](./stfs)) | 12-byte header + XMem LZX | XMem LZX | Big |
-| PS3 | `GAMEDATA` in a [save folder](./ps3) | None, or raw deflate | Raw deflate | Big |
+| PS3 | `GAMEDATA` in a [save folder](./ps3) | None | Raw deflate | Big |
 | Wii U | `*.wii` + `.ext` companion | 8-byte header + zlib | zlib | Big |
 | Windows 64 build | `saveData.ms` | 8-byte header + zlib | zlib | Little |
 
@@ -13,17 +13,11 @@ PS4, Vita and Xbox One archives and regions are little-endian; MCToolKit can par
 
 ## PS3 GAMEDATA {#ps3-gamedata}
 
-Older game versions store the [archive](./archive) as it is. Newer ones use: <Badge type="warning" text="Not verified" />
+`GAMEDATA` is the [archive](./archive) as it is, with no wrapper and no compression. Only the chunks inside the region files are compressed. <Badge type="tip" text="Genuine save" />
 
-| Offset | Type | Content |
-|---|---|---|
-| 0 | `u32` | 0 |
-| 4 | `u32` | Archive length |
-| 8 | `u32` | Archive length again |
-| 12 | bytes | Raw deflate stream (zlib level 6) |
-| end | `u32` | Adler-32 of the archive |
+This was checked on a save an updated PS3 game wrote in 2026: a 20,736,051-byte `GAMEDATA` holding archive version 11 (23 files; the world has shipwrecks and woodland mansions, and `DataVersion` and `ModernEnd` in its `level.dat`). Its first word is the index offset (`01 3C 5B 43`), the encrypted [`METADATA`](./ps3#metadata) records exactly its size and CRC-32, and MCToolKit opens it and writes it back byte for byte. So updated games do not compress `GAMEDATA` either, and MCToolKit always writes it raw.
 
-To tell them apart: an uncompressed archive starts with its index offset, which is never a zero word.
+MCToolKit also reads a compressed form that no genuine save has shown: `u32 0`, the archive length twice, a raw deflate stream, then the Adler-32 of the archive. It tells the two apart because an archive starts with its index offset, which is never a zero word.
 
 ## Wii U
 

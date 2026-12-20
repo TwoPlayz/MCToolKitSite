@@ -1,7 +1,8 @@
 <script setup>
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { withBase } from 'vitepress'
 
+// The screenshots are the app repository's own, so they are kept in one place.
+const SCREENSHOTS = 'https://raw.githubusercontent.com/TwoPlayz/MCToolKit/main/docs/screenshots/'
 const SLIDES = [
   { file: 'world-explorer', title: 'World Explorer' },
   { file: 'chunk-locator', title: 'Flat map' },
@@ -52,7 +53,7 @@ onBeforeUnmount(() => clearTimeout(timer))
       <img
         v-for="(slide, i) in SLIDES"
         :key="slide.file"
-        :src="withBase(`/screenshots/${slide.file}.png`)"
+        :src="`${SCREENSHOTS}${slide.file}.png`"
         :alt="`MCToolKit: ${slide.title}`"
         :class="{ active: i === current }"
         :aria-hidden="i !== current"

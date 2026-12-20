@@ -16,7 +16,7 @@ A section with no label describes what MCToolKit's code reads and writes, and ha
 ## Highlights
 
 - Xbox 360 `savegame.dat`'s first word is **not** the compressed length: it is [`frames + 13`](/formats/console/compression#the-xbox-360-savegame-dat-header).
-- Newer PS3 games compress `GAMEDATA` with a [16-byte wrapper and Adler-32](/formats/console/#ps3-gamedata).
+- PS3 `GAMEDATA` is the [bare archive](/formats/console/#ps3-gamedata), even from an updated game: a 2026 save opens and writes back byte for byte.
 - A [Version 12 chunk](/formats/console/chunks-v12) is recognised by its first bytes; region record **bit 30** is set on only some of them, and one save can mix layouts.
 - Console games **trust stored light**: [wrong light stays wrong](/formats/console/behaviour#lighting) until a block changes.
 - Bedrock `Data3D` biome headers [set the low bit](/formats/bedrock/subchunks#data3d), unlike block storages.

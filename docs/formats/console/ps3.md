@@ -4,7 +4,7 @@ A save is a folder named `<TitleID>--<yyMMddHHmmss>`.
 
 | File | Content |
 |---|---|
-| `GAMEDATA` | The [save archive](./), unprotected |
+| `GAMEDATA` | The [save archive](./#ps3-gamedata), unprotected and uncompressed |
 | `ICON0.PNG` | Menu icon (genuine saves: 320×176) |
 | `THUMB` | World thumbnail (genuine saves: 64×64) |
 | `PARAM.SFO` | Standard SFO metadata; the world name is `SUB_TITLE` |
