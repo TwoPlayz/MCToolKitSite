@@ -11,7 +11,7 @@ The button above picks the build for the system you are using, and **Other downl
 | File | For |
 |---|---|
 | `windows-x64.zip` | Windows 10 and 11, 64-bit (most PCs). The in-app update installs this one. |
-| `win32-x86.zip` | Windows 32-bit: older PCs that cannot run the 64-bit build. A 32-bit program can use only about 2 to 4 GB of memory, so big worlds need more care. |
+| `win32-x86.zip` | Windows 7 and later: older PCs that cannot run the 64-bit build. A 32-bit program can use only about 2 to 4 GB of memory, so big worlds need more care. |
 | `linux-x64.tar.gz` | Linux 64-bit (needs GTK 3 and a recent glibc). |
 | `macos-arm64.tar.gz` | macOS on Apple silicon (M1 and newer). |
 | `macos-x64.tar.gz` | macOS on Intel. |

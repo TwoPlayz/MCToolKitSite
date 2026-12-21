@@ -8,7 +8,7 @@ const LATEST = `https://github.com/${REPO}/releases/latest`
 // The builds a release carries (see the app's build workflow). `match` finds each one's file.
 const BUILDS = [
   { id: 'windows-x64', label: 'Windows 64-bit', note: 'Windows 10 and 11, most PCs', match: /windows-x64\.zip$/i },
-  { id: 'win32-x86', label: 'Windows 32-bit', note: 'older PCs that cannot run the 64-bit build', match: /win32-x86\.zip$/i },
+  { id: 'win32-x86', label: 'Windows 32-bit', note: 'Windows 7 and later, for older PCs', match: /win32-x86\.zip$/i },
   { id: 'linux-x64', label: 'Linux 64-bit', note: 'needs GTK 3', match: /linux-x64\.tar\.gz$/i },
   { id: 'macos-arm64', label: 'macOS (Apple silicon)', note: 'M1 and newer', match: /macos-arm64\.tar\.gz$/i },
   { id: 'macos-x64', label: 'macOS (Intel)', note: 'older Macs', match: /macos-x64\.tar\.gz$/i },
