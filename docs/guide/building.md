@@ -37,7 +37,8 @@ The programs are written to `target/release/`: `MCToolKit.exe` (the app) and `mc
 | `mctk-bedrock` | Bedrock folders and `.mcworld`, chunk keys, subchunks, biomes |
 | `mctk-console` | Xbox 360, PS3 and Wii U saves |
 | `mctk-mapping` | Block, biome, item and entity tables |
-| `mctk-convert` | Edition conversion on a multi-threaded pipeline |
+| `mctk-convert` | Edition conversion, every path on the shared multi-core scheduler |
+| `mctk-par` | The one scheduler every converter, the database writer and the scans use to spread work over the cores |
 | `mctk-prune` | The pruner |
 | `mctk-registry` | Block and state registries of every Java and Bedrock version |
 | `mctk-replace` | Finding and replacing blocks across editions |

@@ -31,7 +31,7 @@ Unpack with `tar -xzf` and run `./MCToolKit`. These builds are not signed or not
 
 ## If the window does not open
 
-The window is drawn through the graphics card. Choose another graphics API in **Settings → Graphics** (Vulkan, DirectX 12 or OpenGL), or start the app with `--renderer vulkan`, `dx12` or `gl`. OpenGL is the most widely supported choice for old graphics cards.
+The window is drawn through the graphics card. Choose another graphics API in **Settings → Graphics** (Vulkan, DirectX 12, DirectX 11 or OpenGL), or start the app with `--renderer vulkan`, `dx12`, `dx11` or `gl`. DirectX 11 is the choice for old graphics cards on Windows, and needs nothing installed.
 ## Before you convert or edit
 
 - Keep your own backup of the world.
