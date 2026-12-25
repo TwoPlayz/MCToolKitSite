@@ -12,6 +12,7 @@ const SLIDES = [
   { file: 'grf-editor', title: 'GRF Editor' },
   { file: 'xbox-save', title: 'Saving for Xbox 360' },
   { file: 'ps3-save', title: 'Saving for PlayStation 3' },
+  { file: 'wiiu-save', title: 'Saving for Wii U' },
   { file: 'bedrock-save', title: 'Saving for Bedrock' },
 ]
 const INTERVAL = 4000
