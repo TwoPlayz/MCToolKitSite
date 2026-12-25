@@ -2,15 +2,20 @@ import DefaultTheme from 'vitepress/theme'
 import { h } from 'vue'
 import Downloads from './Downloads.vue'
 import Slideshow from './Slideshow.vue'
+import Season from './Season.vue'
+import SeasonSwitch from './SeasonSwitch.vue'
 import './custom.css'
 
 export default {
   extends: DefaultTheme,
-  // The home page has the download buttons under its title and the screenshots beside it.
+  // The home page has the download buttons under its title and the screenshots beside it. The app's
+  // seasonal effects are on every page, with their switch in the top bar.
   Layout: () =>
     h(DefaultTheme.Layout, null, {
       'home-hero-actions-after': () => h(Downloads),
       'home-hero-image': () => h(Slideshow),
+      'layout-top': () => h(Season),
+      'nav-bar-content-after': () => h(SeasonSwitch),
     }),
   enhanceApp({ app }) {
     app.component('Downloads', Downloads)
